@@ -3,6 +3,25 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 
+function HeaderSplit(props) {
+  return (
+    <div className="rect split">
+      <div className="split-left">{props.firstName}</div>
+      <div className="split-right">{props.lastName}</div>
+    </div>
+  )
+}
+
+function FooterBox(props) {
+  return (
+    <>
+      <div className="box peach">{props.leftText}</div>
+      <div className="box peach">{props.rightText}</div>
+    </>
+  )
+}
+
+
 function App() {
   const [count, setCount] = useState(0)
 
@@ -10,10 +29,7 @@ function App() {
     <div className="container">
       <header className="header">
         <div className="rect peach"></div>
-        <div className="rect split">
-          <div className="split-left"></div>
-          <div className="split-right"></div>
-        </div>
+        <HeaderSplit firstName="Alizah" lastName="Henson" />
         <div className="rect peach"></div>
       </header>
 
@@ -27,8 +43,7 @@ function App() {
 
       <footer className="footer">
         <div className="rect purple"></div>
-        <div className="box peach"></div>
-        <div className="box peach"></div>
+        <FooterBox leftText="C-PCIT9" rightText="IT3A" />
         <div className="rect purple"></div>
       </footer>
     </div>
